@@ -9,3 +9,16 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt pytest httpx
       - run: python -m pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t fresh-restock .
+      - run: docker run -d --name app -p 8000:8000 fresh-restock
+      - name: The dashboard and one replay answer from inside the container
+        run: |
+          curl -sSf --retry 15 --retry-delay 2 --retry-all-errors http://localhost:8000/api/health
+          curl -sSf http://localhost:8000/ | grep -q "<div id=\"root\">"
+          curl -sSf "http://localhost:8000/api/replay?store=0&policy=rl" | head -c 300
+      - if: failure()
+        run: docker logs app
