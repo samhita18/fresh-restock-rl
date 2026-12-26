@@ -1,0 +1,6 @@
+data
+web/node_modules
+models
+results
+.git
+**/__pycache__

@@ -1,0 +1,1 @@
+{"rules": {"fixed_days": [3, 2.25, -0.2], "minimum_order": [2, 2, 0], "lost_sales": [3.2, 2.25, -0.2]}, "best_rule": "lost_sales"}
